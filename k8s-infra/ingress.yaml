@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: microservices-ingress
+spec:
+  rules:
+    - host: myapp.local
+      http:
+        paths:
+          - path: /auth
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-service
+                port:
+                  number: // Auth service registered port
+          - path: /users
+            pathType: Prefix
+            backend:
+              service:
+                name: user-service
+                port:
+                  number: // User Service Registered Port
+          - path: /ai
+            pathType: Prefix
+            backend:
+              service:
+                name: langchain-service
+                port:
+                  number: // LangChain Service Port !!

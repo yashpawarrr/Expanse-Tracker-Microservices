@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: langchain-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: langchain-service
+  template:
+    metadata:
+      labels:
+        app: langchain-service
+    spec:
+      containers:
+        - name: langchain-service
+          image: // Image from DockerHub .
+          ports:
+            - containerPort: // LangChain Container ports here !
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: kafka:9092

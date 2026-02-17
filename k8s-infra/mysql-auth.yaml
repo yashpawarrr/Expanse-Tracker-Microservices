@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-mysql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-mysql
+  template:
+    metadata:
+      labels:
+        app: auth-mysql
+    spec:
+      containers:
+        - name: auth-mysql
+          image: mysql:8
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: pass
+            - name: MYSQL_DATABASE
+              value: authservice
+          volumeMounts:
+            - name: mysql-storage
+              mountPath: /var/lib/mysql   # MySQL data folder
+      volumes:
+        - name: mysql-storage
+          persistentVolumeClaim:
+            claimName: auth-mysql-pvc
